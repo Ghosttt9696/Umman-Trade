@@ -44,5 +44,5 @@ export default {
   // Цели, которые сайт отправляет сам: lead (заявка отправлена), whatsapp_lead (заявка в WhatsApp),
   // phone_click (нажали на телефон), whatsapp_click (перешли в WhatsApp), email_click (нажали на почту).
   yandexMetrikaId: '114303883',
-  googleAnalyticsId: '',
+  googleAnalyticsId: 'G-CXT8JGET3F',
 };
