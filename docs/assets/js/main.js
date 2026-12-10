@@ -38,6 +38,123 @@
     window.matchMedia('(min-width: 1121px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
+  // ---------- New Year theme ----------
+  // Shown from 10 Dec 2026 through 15 Jan 2027 (visitor's local time).
+  // Preview at any time with ?festive=1, hide with ?festive=0.
+  (function festive() {
+    var FROM = new Date(2026, 11, 10); // 10 Dec 2026, 00:00
+    var UNTIL = new Date(2027, 0, 16); // up to the end of 15 Jan 2027
+    var forced = /[?&]festive=([01])/.exec(location.search);
+    var now = new Date();
+    if (!(forced ? forced[1] === '1' : now >= FROM && now < UNTIL)) return;
+    doc.classList.add('is-festive');
+
+    // string of lights under the header
+    if (header) {
+      var garland = document.createElement('div');
+      garland.className = 'garland';
+      garland.setAttribute('aria-hidden', 'true');
+      garland.innerHTML = new Array(65).join('<span></span>');
+      header.appendChild(garland);
+    }
+
+    // falling snow
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx || !window.requestAnimationFrame) return;
+    canvas.className = 'snow';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+
+    // Snowflake sprites: three six-armed designs, drawn once and reused every frame.
+    // A white halo under a blue line keeps them visible on both light and dark sections.
+    var SPRITE = 64; // px, sprite canvas size (drawn scaled down)
+    var designs = [
+      [[0.5, 0.32], [0.78, 0.18]], // [position along the arm, branch length] (fractions of radius)
+      [[0.35, 0.22], [0.62, 0.28], [0.85, 0.12]],
+      [[0.6, 0.38]],
+    ];
+    var sprites = designs.map(function (branches) {
+      var c = document.createElement('canvas');
+      c.width = c.height = SPRITE;
+      var g = c.getContext('2d');
+      var R = SPRITE / 2 - 5;
+      g.translate(SPRITE / 2, SPRITE / 2);
+      g.lineCap = 'round';
+      function arms() {
+        g.beginPath();
+        for (var a = 0; a < 6; a++) {
+          var ang = (a * Math.PI) / 3, cos = Math.cos(ang), sin = Math.sin(ang);
+          g.moveTo(0, 0); g.lineTo(cos * R, sin * R);
+          branches.forEach(function (b) {
+            var px = cos * R * b[0], py = sin * R * b[0], len = R * b[1];
+            [-1, 1].forEach(function (side) {
+              var ba = ang + side * (Math.PI / 4);
+              g.moveTo(px, py); g.lineTo(px + Math.cos(ba) * len, py + Math.sin(ba) * len);
+            });
+          });
+        }
+        g.stroke();
+      }
+      g.strokeStyle = 'rgba(255, 255, 255, 0.9)'; g.lineWidth = 8; arms();
+      g.strokeStyle = '#7fa6d6'; g.lineWidth = 3.4; arms();
+      return c;
+    });
+
+    var w = 0, h = 0, flakes = [];
+    function flake(anywhere) {
+      var s = 7 + Math.random() * 11; // on-screen size, px
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -s,
+        s: s,
+        img: sprites[(Math.random() * sprites.length) | 0],
+        vy: 0.35 + s * 0.05 + Math.random() * 0.35,
+        sway: 0.4 + Math.random() * 0.8,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 0.02,
+        a: 0.6 + Math.random() * 0.35,
+      };
+    }
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.min(90, Math.round((w * h) / 16000));
+      while (flakes.length < target) flakes.push(flake(true));
+      flakes.length = target;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var last = 0;
+    function frame(t) {
+      var k = last ? Math.min(t - last, 50) / 16.7 : 1;
+      last = t;
+      var dpr = canvas.width / w;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.phase += 0.012 * k;
+        f.y += f.vy * k;
+        f.x += Math.sin(f.phase) * f.sway * 0.5 * k;
+        f.rot += f.spin * k;
+        if (f.y > h + f.s) { flakes[i] = flake(false); continue; }
+        if (f.x < -f.s) f.x = w + f.s; else if (f.x > w + f.s) f.x = -f.s;
+        ctx.globalAlpha = f.a;
+        ctx.setTransform(dpr, 0, 0, dpr, f.x * dpr, f.y * dpr);
+        ctx.rotate(f.rot);
+        ctx.drawImage(f.img, -f.s / 2, -f.s / 2, f.s, f.s);
+      }
+      window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  })();
+
   // ---------- request form ----------
   var form = document.querySelector('[data-request-form]');
   if (!form) return;

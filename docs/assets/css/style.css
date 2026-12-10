@@ -482,3 +482,79 @@ img.logo-mark { object-fit: contain; }
 .gallery { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .photo img, .photo-ph { aspect-ratio: 3 / 4; }
 .photo-ph .icon { width: 40px; height: 40px; color: var(--line-strong); }
+
+/* ==================================================================
+   New Year theme — active while <html> has .is-festive
+   (main.js adds the class inside the date window; to retire the theme,
+   delete this block and the "New Year theme" block in main.js)
+   ================================================================== */
+.is-festive {
+  --festive-red: #c62a2f;
+  --festive-red-2: #9e1c22;
+}
+
+/* red & gold accents */
+.is-festive .btn-primary {
+  background: linear-gradient(135deg, var(--festive-red), var(--festive-red-2));
+  box-shadow: inset 0 0 0 1px rgba(201, 154, 69, 0.6);
+}
+.is-festive .btn-primary:hover {
+  background: linear-gradient(135deg, #d8383d, var(--festive-red));
+  box-shadow: inset 0 0 0 1px var(--accent), 0 8px 20px -10px var(--festive-red);
+}
+.is-festive .lang a[aria-current='true'] { background: var(--festive-red); }
+.is-festive .nav-links a[aria-current='page'] { color: var(--festive-red); }
+.is-festive .nav-links a[aria-current='page']::after { height: 3px; background: linear-gradient(90deg, var(--festive-red), var(--accent)); }
+.is-festive .header { border-bottom-color: rgba(201, 154, 69, 0.35); }
+
+/* Santa hat on the header logo */
+.is-festive .header .logo { position: relative; }
+.is-festive .header .logo::before {
+  content: ''; position: absolute; z-index: 1; left: -10px; top: -15px; width: 36px; height: 32px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Cpath d='M7 43C10 22 26 5 42 7c8 1 14 7 16 16l-8 3c1 6 4 11 6 17z' fill='%23d22b30'/%3E%3Cpath d='M12 38C15 22 27 10 40 10' stroke='%23ff7a7a' stroke-width='3' stroke-linecap='round' fill='none' opacity='.55'/%3E%3Crect x='2' y='37' width='60' height='15' rx='7.5' fill='%23fff' stroke='%23dfe5ee' stroke-width='1.5'/%3E%3Ccircle cx='57' cy='26' r='6.5' fill='%23fff' stroke='%23dfe5ee' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(-22deg); pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(22, 35, 58, 0.18));
+}
+@media (max-width: 520px) {
+  .is-festive .header .logo::before { left: -9px; top: -13px; width: 31px; height: 28px; }
+}
+
+/* string of lights hanging under the header */
+.garland {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 1; height: 26px;
+  display: flex; justify-content: center; overflow: hidden; pointer-events: none;
+}
+.garland span {
+  position: relative; flex: none; width: 44px; height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18'%3E%3Cpath d='M0 1Q22 17 44 1' stroke='%23344257' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat top left / 44px 18px;
+  --c: #ff4d4f;
+}
+.garland span::before { /* socket */
+  content: ''; position: absolute; left: 19px; top: 7px; width: 6px; height: 5px; border-radius: 1px; background: #344257;
+}
+.garland span::after { /* bulb */
+  content: ''; position: absolute; left: 18px; top: 11px; width: 8px; height: 12px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c); box-shadow: 0 0 8px 2px var(--c);
+  animation: garland-blink 1.8s ease-in-out infinite;
+}
+.garland span:nth-child(4n + 2) { --c: #ffd24a; }
+.garland span:nth-child(4n + 3) { --c: #3fd27f; }
+.garland span:nth-child(4n + 4) { --c: #4cb8ff; }
+.garland span:nth-child(2n)::after { animation-delay: -0.9s; }
+.garland span:nth-child(3n)::after { animation-duration: 2.4s; }
+@keyframes garland-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 9px 2px var(--c); }
+  50% { opacity: 0.45; box-shadow: 0 0 2px 0 var(--c); }
+}
+body.menu-open .garland { display: none; }
+
+/* falling snow (canvas drawn by main.js) */
+.snow { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+@media print {
+  .garland, .snow { display: none !important; }
+}
