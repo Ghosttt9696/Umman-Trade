@@ -43,6 +43,25 @@ export default {
     directions: 'Ugurlar',
     company: 'Kompaniýa',
     legal: 'Telekeçi Mammedow Begenç · A tapgyrly № 0057643 patent',
+    downloadPdf: 'PDF ýükle',
+  },
+
+  docs: {
+    title: 'Şahadatnamalar we resminamalar',
+    lead: 'Barlaghana synaglarynyň beýannamalary we önüm pasportlary. Aýry partiýalar üçin resmi şahadatnamalar ýüz tutma boýunça berilýär.',
+    requestLink: 'Partiýa resminamalaryny soramak',
+    yarnLab: {
+      file: 'altyn-pamyk-yarn-lab-report-tk.pdf',
+      tag: 'Ýüplük · Barlaghana',
+      title: 'ALTYN PAMYK (Ne 21) ýüplüginiň synag beýannamasy',
+      meta: '30.10.2026 · Pnewmomehaniki OE egriş, 100 % pagta',
+    },
+    cottonHvi: {
+      file: 'umman-trade-cotton-hvi-tk.pdf',
+      tag: 'Pagta eksporty · HVI',
+      title: 'Eksport önümleri we HVI barlaghanasy',
+      meta: 'Pagta önümleriniň görnüşleri we HVI ulgamynda hil gözegçiligi',
+    },
   },
 
   cta: {

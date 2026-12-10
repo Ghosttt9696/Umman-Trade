@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "pdfs": "node scripts/build-pdfs.mjs",
     "start": "node build.mjs && npx --yes serve docs"
   },
   "engines": { "node": ">=18" }
