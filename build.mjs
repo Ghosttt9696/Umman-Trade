@@ -434,7 +434,7 @@ function requestForm(t) {
             <label><span>${esc(f.volume)}</span><input name="volume"></label>
             <label class="full"><span>${esc(f.message)}</span><textarea name="message" rows="4" placeholder="${esc(f.messagePh)}"></textarea></label>
           </div>
-          <label class="form-trap" aria-hidden="true">Website<input name="_honey" tabindex="-1" autocomplete="off"></label>
+          <input class="form-trap" type="text" name="_honey" tabindex="-1" autocomplete="new-password" aria-hidden="true">
           <p class="form-error" role="alert" hidden></p>
           <p class="form-success" role="status" hidden></p>
           <div class="form-actions">

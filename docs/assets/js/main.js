@@ -230,7 +230,8 @@ document.addEventListener('click', function (e) {
     }
 
     // Send the request straight to our inbox through the form service
-    var payload = { _subject: subject, _template: 'table', _captcha: 'false', _honey: form.elements._honey ? form.elements._honey.value : '' };
+    var payload = { _subject: subject, _template: 'table', _captcha: 'false' };
+    if (form.elements._honey && form.elements._honey.value) payload._honey = form.elements._honey.value;
     ['name', 'company', 'phone', 'email', 'product', 'volume', 'message'].forEach(function (n) {
       var el = form.elements[n];
       if (!el) return;
