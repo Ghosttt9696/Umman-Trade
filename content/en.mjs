@@ -42,25 +42,6 @@ export default {
     directions: 'Business lines',
     company: 'Company',
     legal: 'Individual entrepreneur Mammedov Begench · patent series A No. 0057643',
-    downloadPdf: 'Download PDF',
-  },
-
-  docs: {
-    title: 'Certificates & documents',
-    lead: 'Laboratory test reports and product specifications. Official batch certificates are provided upon request.',
-    requestLink: 'Request batch documents',
-    yarnLab: {
-      file: 'altyn-pamyk-yarn-lab-report-en.pdf',
-      tag: 'Yarn · Laboratory',
-      title: 'ALTYN PAMYK (Ne 21) yarn laboratory report',
-      meta: 'Dated 30.10.2026 · Open-end (OE) spinning, 100% cotton',
-    },
-    cottonHvi: {
-      file: 'umman-trade-cotton-hvi-en.pdf',
-      tag: 'Cotton export · HVI',
-      title: 'Cotton export range & HVI laboratory',
-      meta: 'Exported cotton products and in-house HVI fibre testing',
-    },
   },
 
   cta: {

@@ -6,7 +6,7 @@
 //  хостинг или опубликовать через GitHub Pages).
 // =====================================================================
 
-import { promises as fs, existsSync, readFileSync, statSync } from 'node:fs';
+import { promises as fs, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -102,34 +102,6 @@ const hasVideo = (name) => existsSync(path.join(SRC_ASSETS, 'video', `${name}.mp
 
 const btn = (href, label, cls = 'btn-primary', icon = 'arrow') =>
   `<a class="btn ${cls}" href="${esc(href)}"><span>${esc(label)}</span>${icons[icon] || ''}</a>`;
-
-/** Metadata ({ href, sizeLabel }) for a PDF placed in src/assets/docs/<file>. */
-function docFile(name, langCode) {
-  const file = path.join(SRC_ASSETS, 'docs', name);
-  if (!existsSync(file)) return null;
-  const buf = readFileSync(file);
-  const v = createHash('sha1').update(buf).digest('hex').slice(0, 8);
-  const kb = Math.max(1, Math.round(statSync(file).size / 1024));
-  const unit = langCode === 'ru' ? 'КБ' : 'KB';
-  return { href: `../assets/docs/${name}?v=${v}`, sizeLabel: `PDF · ${kb} ${unit}` };
-}
-
-function docCard(t, d, compact = false) {
-  const info = docFile(d.file, t.code);
-  if (!info) return '';
-  return `<article class="doc-card${compact ? ' doc-card-compact' : ''}">
-            <span class="doc-icon">${icons.file}</span>
-            <div class="doc-body">
-              <div class="doc-top">
-                <span class="doc-tag">${esc(d.tag)}</span>
-                <span class="doc-size">${esc(info.sizeLabel)}</span>
-              </div>
-              <h3>${esc(d.title)}</h3>
-              <p>${esc(d.meta)}</p>
-              <a class="btn btn-outline btn-sm doc-btn" href="${esc(info.href)}" download="${esc(d.file)}">${icons.download}<span>${esc(t.ui.downloadPdf)}</span></a>
-            </div>
-          </article>`;
-}
 
 // Logo: the company's own mark, src/assets/img/logo-mark.(svg|webp|png)
 const logoFile = ['svg', 'webp', 'png'].map((e) => `logo-mark.${e}`).find((f) => existsSync(path.join(SRC_ASSETS, 'img', f)));
@@ -557,21 +529,7 @@ function pageAbout(t) {
       </div>
     </section>
 
-    <section class="section" id="documents">
-      <div class="container">
-        <header class="section-head">
-          <h2>${esc(t.docs.title)}</h2>
-          <p>${esc(t.docs.lead)}</p>
-        </header>
-        <div class="doc-grid">
-          ${docCard(t, t.docs.yarnLab)}
-          ${docCard(t, t.docs.cottonHvi)}
-        </div>
-        <p class="docs-more"><a class="link-arrow" href="${requestHref()}">${esc(t.docs.requestLink)}${icons.arrow}</a></p>
-      </div>
-    </section>
-
-    <section class="section section-alt">
+    <section class="section">
       <div class="container narrow">
         <h2>${esc(a.requisitesTitle)}</h2>
         ${table(a.requisites)}
@@ -607,7 +565,6 @@ function pageYarn(t) {
             <span class="feature-icon">${icons.lab}</span>
             <div><h3>${esc(y.labTitle)}</h3><p>${esc(y.labText)}</p></div>
           </div>
-          <div class="doc-slot">${docCard(t, t.docs.yarnLab, true)}</div>
         </div>
         <div >
           <h2>${esc(y.testsTitle)}</h2>
@@ -642,7 +599,6 @@ function pageExport(t) {
             <span class="feature-icon">${icons.lab}</span>
             <div><h3>${esc(x.labTitle)}</h3><p>${esc(x.labText)}</p></div>
           </div>
-          <div class="doc-slot">${docCard(t, t.docs.cottonHvi, true)}</div>
           <div class="row-actions">${btn(requestHref('lint'), t.ui.requestPrice, 'btn-accent')}</div>
         </div>
       </div>

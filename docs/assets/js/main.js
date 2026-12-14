@@ -14,7 +14,6 @@ document.addEventListener('click', function (e) {
   if (h.indexOf('tel:') === 0) trackGoal('phone_click');
   else if (h.indexOf('https://wa.me/') === 0) trackGoal('whatsapp_click');
   else if (h.indexOf('mailto:') === 0) trackGoal('email_click');
-  else if (a.hasAttribute('download')) trackGoal('doc_download');
 });
 (function () {
   'use strict';
